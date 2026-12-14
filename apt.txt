@@ -1,0 +1,1 @@
+# Ek sistem paketi gerekmiyor. opencv-python-headless kendi kütüphanelerini getirir.

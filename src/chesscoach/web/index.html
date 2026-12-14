@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Satranç Koçu · T3 Gemstone O1</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>♞</text></svg>">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">♞</div>
+      <div>
+        <h1>Satranç Koçu</h1>
+        <p>T3 Gemstone O1 · uçta satranç antrenörü</p>
+      </div>
+    </div>
+    <div class="pills">
+      <span id="pill-source" class="pill"><i></i>Kaynak</span>
+      <span id="pill-board" class="pill"><i></i>Tahta?</span>
+      <span id="pill-turn" class="pill"><i></i>Sıra: —</span>
+      <span id="pill-engine" class="pill"><i></i>Motor hazır</span>
+    </div>
+    <div class="top-actions">
+      <button id="btn-help" class="ghost">Nasıl çalışır?</button>
+      <button id="btn-settings" class="ghost">Ayarlar</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="panel camera-panel">
+      <div class="panel-head">
+        <h2>Kamera</h2>
+        <span id="camera-status" class="muted">Bağlanıyor…</span>
+      </div>
+      <div class="camera-wrap">
+        <img id="stream" src="/stream.mjpg" alt="Canlı kamera">
+        <div class="camera-overlay-note" id="camera-note">Kamera bekleniyor…</div>
+      </div>
+      <div class="camera-actions">
+        <button id="btn-autocal" class="primary">Tahtayı otomatik bul</button>
+        <button id="btn-calibrate">4 köşe ile kalibre et</button>
+        <button id="btn-snapshot" class="ghost">Kare al</button>
+      </div>
+      <p class="hint">Tahtayı kadraja al, sabitle. Otomatik bulma olmazsa 4 köşeyi elle işaretle. Kamera yoksa <b>Demo</b> kaynağını seç.</p>
+    </section>
+
+    <section class="panel board-panel">
+      <div class="panel-head">
+        <h2>Tahta</h2>
+        <span id="board-status" class="muted">Senkronize</span>
+      </div>
+      <div class="board-shell">
+        <div id="board" class="board" aria-label="Satranç tahtası"></div>
+        <svg id="arrow-layer" class="arrow-layer" viewBox="0 0 8 8" preserveAspectRatio="none">
+          <defs>
+            <marker id="arrowhead" markerWidth="0.55" markerHeight="0.55" refX="0.42" refY="0.275" orient="auto">
+              <polygon points="0 0, 0.55 0.275, 0 0.55" fill="#38e08a"></polygon>
+            </marker>
+          </defs>
+          <line id="arrow-outline" x1="0" y1="0" x2="0" y2="0" stroke="rgba(0,0,0,.55)" stroke-width="0.20" stroke-linecap="round" marker-end="url(#arrowhead)"></line>
+          <line id="arrow-line" x1="0" y1="0" x2="0" y2="0" stroke="#38e08a" stroke-width="0.11" stroke-linecap="round" marker-end="url(#arrowhead)"></line>
+        </svg>
+      </div>
+      <div class="board-actions">
+        <button id="btn-flip" class="ghost">Tahtayı çevir</button>
+        <button id="btn-edit" class="ghost">Tahta düzenle</button>
+        <button id="btn-undo" class="ghost">Geri al</button>
+      </div>
+      <div id="editor" class="editor hidden">
+        <div class="editor-top">
+          <div>
+            <div class="mini-label">Taş seç</div>
+            <div id="palette" class="palette"></div>
+          </div>
+          <div>
+            <div class="mini-label">Sıra</div>
+            <div class="seg" id="edit-turn">
+              <button data-turn="w" class="active">Beyaz</button>
+              <button data-turn="b">Siyah</button>
+            </div>
+          </div>
+        </div>
+        <div class="editor-actions">
+          <button id="btn-editor-apply" class="primary">Konumu uygula</button>
+          <button id="btn-editor-cancel" class="ghost">İptal</button>
+        </div>
+        <p class="hint">Tahtada bir kareye tıkla. Silgi (×) ile kareyi boşalt. “Konumu uygula” canlı tanımayı durdurup bu konumu koça verir.</p>
+      </div>
+    </section>
+
+    <aside class="panel analysis-panel">
+      <div class="panel-head">
+        <h2>Koç</h2>
+        <span id="analysis-status" class="muted">Hazır</span>
+      </div>
+      <div id="turn-banner" class="turn-banner">Kamerayı başlat</div>
+      <div class="best-move">
+        <div class="best-label">Önerilen hamle</div>
+        <div class="best-main">
+          <span id="best-san">—</span>
+          <span id="best-eval" class="eval">0.00</span>
+        </div>
+        <div id="best-explanation" class="explanation">Tahtayı göster, koç konumu okusun. Kamera yoksa Demo kaynağıyla başla.</div>
+      </div>
+      <div class="eval-bar"><div id="eval-fill" class="eval-fill"></div></div>
+      <div class="pv"><span class="muted">Devam:</span> <span id="pv">—</span></div>
+      <div class="alts" id="alts"></div>
+      <div class="analysis-actions">
+        <button id="btn-recommend" class="primary">Tavsiye ver</button>
+        <button id="btn-play" class="ghost">Öneriyi oyna</button>
+      </div>
+      <div class="demo-actions">
+        <span class="muted">Demo:</span>
+        <button id="btn-demo-opponent" class="ghost small">Rakip hamlesi</button>
+        <button id="btn-demo-reset" class="ghost small">Yeni oyun</button>
+      </div>
+      <div class="engine-info" id="engine-info">Derinlik — · Düğüm — · Süre —</div>
+    </aside>
+
+    <section class="panel moves-panel">
+      <div class="panel-head">
+        <h2>Hamleler</h2>
+        <button id="btn-copy-fen" class="ghost small">FEN kopyala</button>
+      </div>
+      <div id="moves" class="moves">Henüz hamle yok.</div>
+      <div class="fen-row">
+        <input id="fen-input" placeholder="FEN yapıştır… (ör. rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1)">
+        <button id="btn-fen" class="primary small">Uygula</button>
+      </div>
+    </section>
+
+    <section class="panel templates-panel">
+      <div class="panel-head">
+        <h2>Taş şablonları</h2>
+        <span id="template-total" class="muted">0 örnek</span>
+      </div>
+      <div id="template-counts" class="template-counts"></div>
+      <div class="template-actions">
+        <button id="btn-collect" class="primary">Taş topla</button>
+        <button id="btn-train" class="ghost">Model eğit</button>
+      </div>
+      <div id="train-log" class="train-log hidden"></div>
+      <p class="hint">Şablonlar kameradaki kendi taşlarınla eşleşir. Her taş için 2–4 örnek yeterli. Model eğitimi isteğe bağlıdır; şablonlar hemen çalışır.</p>
+    </section>
+  </main>
+
+  <!-- Kalibrasyon -->
+  <div id="modal-calibrate" class="modal hidden">
+    <div class="modal-card wide">
+      <div class="modal-head">
+        <h3>Tahtayı kalibre et</h3>
+        <button class="icon-btn" data-close="modal-calibrate">×</button>
+      </div>
+      <p class="muted">Görüntüde tahtanın dört köşesine sırayla tıkla: sol üst, sağ üst, sağ alt, sol alt (sıra önemli değil).</p>
+      <div id="cal-wrap" class="cal-wrap">
+        <img id="cal-img" alt="Kalibrasyon karesi">
+        <div id="cal-points" class="cal-points"></div>
+      </div>
+      <div class="modal-actions">
+        <span id="cal-count" class="muted">0 / 4 köşe</span>
+        <button id="btn-cal-auto" class="ghost">Otomatik bul</button>
+        <button id="btn-cal-reset" class="ghost">Sıfırla</button>
+        <button id="btn-cal-save" class="primary" disabled>Kaydet</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Taş toplama -->
+  <div id="modal-collect" class="modal hidden">
+    <div class="modal-card wide">
+      <div class="modal-head">
+        <h3>Taş şablonu topla</h3>
+        <button class="icon-btn" data-close="modal-collect">×</button>
+      </div>
+      <p class="muted">Önce tahtada bir kareye tıkla, sonra o karedeki taşı seç. Her taş için açık ve koyu karede 2–4 örnek topla.</p>
+      <div class="collect-grid">
+        <div id="collect-wrap" class="collect-wrap">
+          <img id="collect-img" alt="Hizalanmış tahta">
+          <div id="collect-cells" class="collect-cells"></div>
+        </div>
+        <div class="collect-side">
+          <div class="mini-label">Seçili kare: <b id="collect-square">—</b></div>
+          <div id="collect-palette" class="palette vertical"></div>
+          <div class="mini-label">Toplanan örnekler</div>
+          <div id="collect-counts" class="template-counts"></div>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <span id="collect-status" class="muted">Kare seç</span>
+        <button class="ghost" data-close="modal-collect">Kapat</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ayarlar -->
+  <div id="modal-settings" class="modal hidden">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>Ayarlar</h3>
+        <button class="icon-btn" data-close="modal-settings">×</button>
+      </div>
+      <div class="form-grid">
+        <label>Kaynak
+          <select id="set-source">
+            <option value="camera">Kamera</option>
+            <option value="screen">Ekran</option>
+            <option value="demo">Demo tahtası</option>
+            <option value="image">Sabit görüntü</option>
+          </select>
+        </label>
+        <label>Kamera indeksi
+          <input id="set-camera" type="number" min="0" max="8" value="0">
+        </label>
+        <label>Ekran
+          <input id="set-monitor" type="number" min="1" max="8" value="1">
+        </label>
+        <label>Görüntü yolu
+          <input id="set-image" type="text" placeholder="C:\...\tahta.jpg">
+        </label>
+        <label>Benim rengim
+          <select id="set-user-color">
+            <option value="white">Beyaz</option>
+            <option value="black">Siyah</option>
+          </select>
+        </label>
+        <label>Tahta yönü
+          <select id="set-orientation">
+            <option value="white">Beyaz altta</option>
+            <option value="black">Siyah altta</option>
+          </select>
+        </label>
+        <label>Tanıma arka ucu
+          <select id="set-backend">
+            <option value="auto">Otomatik</option>
+            <option value="template">Şablon</option>
+            <option value="cnn">CNN (ONNX)</option>
+          </select>
+        </label>
+        <label>Motor süresi (ms)
+          <input id="set-engine-time" type="number" min="100" max="10000" step="100" value="900">
+        </label>
+        <label>Motor derinliği
+          <input id="set-engine-depth" type="number" min="1" max="8" value="4">
+        </label>
+        <label>Kararlılık (kare)
+          <input id="set-stability" type="number" min="1" max="10" value="2">
+        </label>
+      </div>
+      <label class="check"><input id="set-auto" type="checkbox" checked> Yeni konumda otomatik tavsiye ver</label>
+      <label class="check"><input id="set-overlay" type="checkbox" checked> Kamerada öneri okunu göster</label>
+      <div class="modal-actions">
+        <button class="ghost" data-close="modal-settings">İptal</button>
+        <button id="btn-settings-save" class="primary">Kaydet</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Yardım -->
+  <div id="modal-help" class="modal hidden">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>Satranç Koçu nasıl çalışır?</h3>
+        <button class="icon-btn" data-close="modal-help">×</button>
+      </div>
+      <ol class="help-list">
+        <li><b>Tahtayı göster.</b> Kamera tahtayı görsün; “Tahtayı otomatik bul”a bas. Olmazsa 4 köşeyi elle işaretle.</li>
+        <li><b>Taşları tanıt.</b> “Taş topla” ekranında her taş için 2–4 örnek topla. Aynı taş setini kullan.</li>
+        <li><b>Oyna.</b> Rakip hamle yapınca kamera konumu okur, koç sıra sende olduğunda en iyi hamleyi ve gerekçesini gösterir.</li>
+        <li><b>Kamera yoksa:</b> Ayarlar → Kaynak → Demo tahtası. “Tavsiye ver” ve “Öneriyi oyna” ile akışı dene.</li>
+      </ol>
+      <div class="callout">
+        <b>Dürüst oyun:</b> Bu araç antrenman, analiz ve erişilebilirlik içindir. Canlı/dereceli online maçlarda dış yardım kullanmak platform kurallarına ve fair-play ilkesine aykırıdır. Fiziksel tahtada kendi antrenmanında kullan.
+      </div>
+      <div class="callout soft">
+        <b>T3 Gemstone eşlemesi:</b> Kamera → tahta/taş tanıma (CNN/ONNX, TIDL) → yasal konum → alfa-beta motoru → hamle önerisi. Çıkarımın tamamı kart üzerinde, internetsiz çalışır.
+      </div>
+      <div class="modal-actions">
+        <button class="primary" data-close="modal-help">Anladım</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>

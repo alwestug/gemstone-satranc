@@ -1,0 +1,5 @@
+# Yalnızca model eğitimi için (kart üzerinde gerekmez).
+torch>=2.0
+onnx>=1.16
+onnxruntime>=1.17
+scikit-learn>=1.3

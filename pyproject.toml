@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "chesscoach"
+version = "0.1.0"
+description = "Satranç Koçu — kameradan tahtayı okuyup hamle öneren uçta yapay zekâ uygulaması"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "alwestug"}]
+dependencies = [
+  "numpy>=1.24",
+  "opencv-python-headless>=4.8",
+  "python-chess>=1.10",
+  "Flask>=3.0",
+  "Pillow>=10.0",
+  "mss>=9.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0"]
+train = ["torch>=2.0", "onnx>=1.16", "onnxruntime>=1.17", "scikit-learn>=1.3"]
+
+[project.scripts]
+chesscoach = "chesscoach.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+chesscoach = ["web/*"]

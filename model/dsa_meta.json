@@ -1,0 +1,115 @@
+{
+  "ad": "Damıtılmış Satranç Ağı (DSA)",
+  "girdi": [
+    1,
+    18,
+    8,
+    8
+  ],
+  "cikti": [
+    "value",
+    "from_logits",
+    "to_logits",
+    "promo_logits"
+  ],
+  "deger_olcegi": 1200.0,
+  "deger_bakisi": "siradaki_oyuncu",
+  "egitim_ornek": 189339,
+  "dogrulama_ornek": 10334,
+  "test_ornek": 10637,
+  "dogrulama_top1": 0.2455,
+  "test_top1": 0.2526,
+  "ogretmen": "Stockfish",
+  "ogretmen_derinlik": 10,
+  "tohum": 7,
+  "epoch": 14,
+  "gecmis": [
+    {
+      "epoch": 1,
+      "kayip": 7.6447,
+      "dogrulama_top1": 0.1454,
+      "sn": 18.8
+    },
+    {
+      "epoch": 2,
+      "kayip": 5.5266,
+      "dogrulama_top1": 0.1939,
+      "sn": 18.8
+    },
+    {
+      "epoch": 3,
+      "kayip": 5.1263,
+      "dogrulama_top1": 0.2097,
+      "sn": 20.3
+    },
+    {
+      "epoch": 4,
+      "kayip": 4.906,
+      "dogrulama_top1": 0.2179,
+      "sn": 19.9
+    },
+    {
+      "epoch": 5,
+      "kayip": 4.7112,
+      "dogrulama_top1": 0.2234,
+      "sn": 19.8
+    },
+    {
+      "epoch": 6,
+      "kayip": 4.5323,
+      "dogrulama_top1": 0.2259,
+      "sn": 20.0
+    },
+    {
+      "epoch": 7,
+      "kayip": 4.356,
+      "dogrulama_top1": 0.2379,
+      "sn": 19.9
+    },
+    {
+      "epoch": 8,
+      "kayip": 4.1521,
+      "dogrulama_top1": 0.2425,
+      "sn": 19.8
+    },
+    {
+      "epoch": 9,
+      "kayip": 4.0318,
+      "dogrulama_top1": 0.2415,
+      "sn": 19.6
+    },
+    {
+      "epoch": 10,
+      "kayip": 3.9214,
+      "dogrulama_top1": 0.2387,
+      "sn": 20.2
+    },
+    {
+      "epoch": 11,
+      "kayip": 3.8329,
+      "dogrulama_top1": 0.2427,
+      "sn": 19.8
+    },
+    {
+      "epoch": 12,
+      "kayip": 3.7584,
+      "dogrulama_top1": 0.2455,
+      "sn": 20.0
+    },
+    {
+      "epoch": 13,
+      "kayip": 3.7104,
+      "dogrulama_top1": 0.2426,
+      "sn": 19.9
+    },
+    {
+      "epoch": 14,
+      "kayip": 3.6821,
+      "dogrulama_top1": 0.2452,
+      "sn": 19.7
+    }
+  ],
+  "onnx": "dsa.onnx",
+  "boyut_mb": 1.16,
+  "nicemleme": "statik QDQ (INT8)"
+}

@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Yerel veri (kamera kalibrasyonu, toplanan taş şablonları, debug görüntüleri)
+data/config.json
+data/templates/*/*.png
+data/debug/*
+!data/debug/.gitkeep
+!data/templates/README.md
+
+# Eğitim çıktıları (model/ ve test-seti/ bilinçli olarak repoda tutulur)
+training/runs/
+training/dataset/
+veri/
+*.pt
+*.pth
+
+# Tarayıcı demosunun tek dosyalık çıktısı (kaynak: docs/demo/index.html)
+docs/demo/satranc-kocu-demo.html
+
+# İşletim sistemi
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Sonuçlar
+sonuclar/
+*.log

@@ -1,0 +1,119 @@
+{
+  "metrik_adi": "siniflandirma_dogrulugu",
+  "metrik_degeri": 0.975709,
+  "ornek_sayisi": 494,
+  "dogru": 482,
+  "arka_uc": "NumpyCNNBank",
+  "gecikme_ort_ms": 0.578,
+  "gecikme_p95_ms": 0.715,
+  "fps": 1728.78,
+  "bilinmeyen": 0,
+  "sinif_bazinda": {
+    "bos": {
+      "dogruluk": 1.0,
+      "ornek": 38
+    },
+    "wP": {
+      "dogruluk": 0.973684,
+      "ornek": 38
+    },
+    "wN": {
+      "dogruluk": 0.842105,
+      "ornek": 38
+    },
+    "wB": {
+      "dogruluk": 1.0,
+      "ornek": 38
+    },
+    "wR": {
+      "dogruluk": 0.921053,
+      "ornek": 38
+    },
+    "wQ": {
+      "dogruluk": 1.0,
+      "ornek": 38
+    },
+    "wK": {
+      "dogruluk": 1.0,
+      "ornek": 38
+    },
+    "bP": {
+      "dogruluk": 1.0,
+      "ornek": 38
+    },
+    "bN": {
+      "dogruluk": 1.0,
+      "ornek": 38
+    },
+    "bB": {
+      "dogruluk": 1.0,
+      "ornek": 38
+    },
+    "bR": {
+      "dogruluk": 0.973684,
+      "ornek": 38
+    },
+    "bQ": {
+      "dogruluk": 0.973684,
+      "ornek": 38
+    },
+    "bK": {
+      "dogruluk": 1.0,
+      "ornek": 38
+    }
+  },
+  "ek_metrikler": {
+    "yanlis_ornekler": [
+      {
+        "dosya": "goruntuler\\wP\\ornek_0026.jpg",
+        "beklenen": "P",
+        "bulunan": "R"
+      },
+      {
+        "dosya": "goruntuler\\wN\\ornek_0001.jpg",
+        "beklenen": "N",
+        "bulunan": "B"
+      },
+      {
+        "dosya": "goruntuler\\wN\\ornek_0004.jpg",
+        "beklenen": "N",
+        "bulunan": "B"
+      },
+      {
+        "dosya": "goruntuler\\wN\\ornek_0009.jpg",
+        "beklenen": "N",
+        "bulunan": "B"
+      },
+      {
+        "dosya": "goruntuler\\wN\\ornek_0014.jpg",
+        "beklenen": "N",
+        "bulunan": "B"
+      },
+      {
+        "dosya": "goruntuler\\wN\\ornek_0030.jpg",
+        "beklenen": "N",
+        "bulunan": "B"
+      },
+      {
+        "dosya": "goruntuler\\wN\\ornek_0036.jpg",
+        "beklenen": "N",
+        "bulunan": "B"
+      },
+      {
+        "dosya": "goruntuler\\wR\\ornek_0000.jpg",
+        "beklenen": "R",
+        "bulunan": "P"
+      },
+      {
+        "dosya": "goruntuler\\wR\\ornek_0003.jpg",
+        "beklenen": "R",
+        "bulunan": "P"
+      },
+      {
+        "dosya": "goruntuler\\wR\\ornek_0007.jpg",
+        "beklenen": "R",
+        "bulunan": "P"
+      }
+    ]
+  }
+}

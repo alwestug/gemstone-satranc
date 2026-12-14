@@ -1,0 +1,12 @@
+{
+  "metrik_adi": "top1_hamle_uyumu",
+  "metrik_degeri": 0.364,
+  "top3_hamle_uyumu": 0.598,
+  "rastgele_taban_top1": 0.0502,
+  "deger_mae_cp": 494.23,
+  "fps": 3651.2,
+  "gecikme_ortalama_ms": 0.27,
+  "gecikme_p95_ms": 0.31,
+  "ornek_sayisi": 500,
+  "saglayici": "CPUExecutionProvider"
+}
